@@ -4,19 +4,23 @@ Iniciei seguindo o procedimento que está em https://rust-exercises.ferrous-syst
 
 No entanto, dentro da VM, precisei fixar a versão da toolchain RUST usando:
 
-   rustup toolchain install nightly-2025-03-16
-   rustup default nightly-2025-03-16
+```
+rustup toolchain install nightly-2025-03-16
+rustup default nightly-2025-03-16
+```
 
 Isto foi necessário porque o projeto rust-out-of-tree usa algumas opções que deixaram de existir nas versões mais recentes da toolchain rust. Vi que há soluções para utilizar toolchains mais recentes, mas preferi alterar o mínimo possível o código original.
 
 Após a compilação, o carregamento e remoção do módulo geram as mensagens:
 
+```
 root@localhost:~/rust-out-of-tree-module# insmod ./rust_out_of_tree.ko
 [ xxxx.yyyyyy] rust_out_of_tree: Rust out-of-tree sample (init)
 [ xxxx.yyyyyy] rust_out_of_tree: Resultado da soma C: 30
 
 root@localhost:~/rust-out-of-tree-module# rmmod rust_out_of_tree
 [ xxxx.yyyyyy] rust_out_of_tree: Rust out-of-tree sample (exit)
+```
 
 A mensagem com o resultado da soma mostra o retorno da chamada da função em C.
 
